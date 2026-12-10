@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Design tokens (RGB triplets so Tailwind can apply alpha)            */
+/* ------------------------------------------------------------------ */
+:root {
+  --espresso: 15 11 9;   /* #0F0B09 */
+  --roast: 27 20 17;     /* #1B1411 */
+  --crema: 243 231 217;  /* #F3E7D9 */
+  --muted: 154 138 125;  /* #9A8A7D */
+  --ember: 255 106 43;   /* #FF6A2B */
+  --ice: 166 220 255;    /* #A6DCFF */
+
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+  --nav-h: 4.5rem;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    background: rgb(var(--espresso));
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-espresso font-sans text-body text-crema antialiased;
+    overflow-x: clip;
+    min-height: 100dvh;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(var(--ember));
+    color: rgb(var(--espresso));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--ember));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  img, svg, canvas {
+    display: block;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Lenis (recommended styles)                                          */
+/* ------------------------------------------------------------------ */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Custom cursor: hide the native cursor only while ours is active     */
+/* ------------------------------------------------------------------ */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+html.has-custom-cursor input,
+html.has-custom-cursor textarea,
+html.has-custom-cursor select {
+  cursor: text !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-gutter;
+  }
+
+  .label-mono {
+    @apply font-mono text-label uppercase tabular-nums;
+  }
+
+  .display {
+    @apply font-display font-extrabold;
+  }
+
+  .btn {
+    @apply relative inline-flex select-none items-center justify-center gap-3 rounded-full px-7 py-4 font-mono text-label font-medium uppercase transition-colors duration-300;
+  }
+  .btn-primary {
+    @apply btn bg-ember text-espresso hover:bg-crema;
+  }
+  .btn-secondary {
+    @apply btn border border-crema/25 text-crema hover:border-crema hover:bg-crema hover:text-espresso;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-crema/15 bg-roast/60 px-4 py-2 text-sm text-crema/90;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(var(--crema) / 0.28);
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* SVG parts that rotate/scale around their own centre */
+  .svg-origin {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Illustration keyframes (all stilled by the reduced-motion rule)     */
+/* ------------------------------------------------------------------ */
+@keyframes kova-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes kova-spin-rev {
+  to { transform: rotate(-360deg); }
+}
+@keyframes kova-fall {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(70px); opacity: 0; }
+}
+@keyframes kova-flicker {
+  0%, 100% { opacity: 0.9; transform: scaleY(1); }
+  50% { opacity: 0.55; transform: scaleY(0.82); }
+}
+@keyframes kova-rise {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 0.8; }
+  100% { transform: translateY(-120px); opacity: 0; }
+}
+@keyframes kova-steam {
+  0% { stroke-dashoffset: 0; opacity: 0; }
+  30% { opacity: 0.7; }
+  100% { stroke-dashoffset: -120; opacity: 0; }
+}
+@keyframes kova-glow {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+@keyframes kova-pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes kova-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes kova-typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-3px); opacity: 1; }
+}
+@keyframes kova-dash {
+  to { stroke-dashoffset: -26; }
+}
+@keyframes kova-sway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+@keyframes kova-pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* Masked word reveal: spans are always visible without JS */
+.reveal-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* Room for overshoots, accents and tight tracking, cancelled by negative margins so layout is unchanged. */
+  padding: 0.12em 0.08em 0.14em;
+  margin: -0.12em -0.08em -0.14em;
+}
+.reveal-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Film-grain overlay for warmth */
+.noise::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
